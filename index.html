@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery asalfoto - Menangkap Momen dalam Kesederhanaan</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind Custom Config to match Instagram Aesthetic Warm Retro -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              charcoal: '#1E1C1A',
+              charcoalHover: '#2A2724',
+              gold: '#D97706',
+              goldHover: '#B45309',
+            }
+          },
+          fontFamily: {
+            serif: ['Georgia', 'ui-serif', 'serif'],
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth transitions */
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-brand-cream text-brand-charcoal font-sans selection:bg-brand-gold selection:text-brand-cream">
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-brand-charcoal text-brand-cream shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Asalfoto (Retro/Camera style) -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-11 h-11 rounded-full bg-brand-cream border-2 border-brand-gold flex items-center justify-center shadow-md overflow-hidden p-1">
+          <div class="flex flex-col items-center justify-center text-brand-charcoal font-bold">
+            <i data-lucide="camera" class="w-5 h-5 text-brand-gold"></i>
+            <span class="text-[7px] tracking-tighter leading-none -mt-0.5 text-stone-600">asalfoto</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-black tracking-widest text-white leading-none">ASALFOTO</span>
+          <span class="text-[10px] text-brand-gold tracking-widest font-mono">@asalfoto_id</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links Desktop -->
+      <nav class="hidden md:flex space-x-8">
+        <button id="nav-home" onclick="switchTab('home')" class="text-sm font-bold tracking-wider uppercase transition-all duration-200 text-brand-gold border-b-2 border-brand-gold pb-1">
+          Home
+        </button>
+        <button id="nav-gallery" onclick="switchTab('gallery')" class="text-sm font-bold tracking-wider uppercase transition-all duration-200 text-stone-300 hover:text-white pb-1">
+          Gallery
+        </button>
+        <button id="nav-contact" onclick="switchTab('contact')" class="text-sm font-bold tracking-wider uppercase transition-all duration-200 text-stone-300 hover:text-white pb-1">
+          Contact Us
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-3">
+        <!-- Saweria Donate Button -->
+        <a 
+          href="https://saweria.co/asalfotoid"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-brand-charcoal font-bold text-xs tracking-wider uppercase transition-all shadow-md flex items-center gap-1.5"
+        >
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-current text-brand-charcoal"></i>
+          Donate
+        </a>
+
+        <button 
+          onclick="switchTab('gallery')" 
+          class="hidden sm:flex px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-brand-cream font-semibold text-xs border border-stone-700/60 transition-all items-center gap-1.5"
+        >
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          Jelajahi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV BAR -->
+  <div class="md:hidden flex justify-around bg-brand-charcoal border-t border-stone-800 fixed bottom-0 left-0 right-0 z-50 py-3 backdrop-blur-lg">
+    <button id="mobile-nav-home" onclick="switchTab('home')" class="flex flex-col items-center gap-1 text-xs font-bold tracking-wider text-brand-gold">
+      <span>Home</span>
+    </button>
+    <button id="mobile-nav-gallery" onclick="switchTab('gallery')" class="flex flex-col items-center gap-1 text-xs font-bold tracking-wider text-stone-400">
+      <span>Gallery</span>
+    </button>
+    <button id="mobile-nav-contact" onclick="switchTab('contact')" class="flex flex-col items-center gap-1 text-xs font-bold tracking-wider text-stone-400">
+      <span>Contact</span>
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow pb-24 md:pb-12">
+    
+    <!-- SECTION: HOME -->
+    <section id="section-home" class="tab-section active">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 text-center bg-brand-cream border-b border-[#EBE6DD]">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-500/5 via-transparent to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+          
+          <!-- Instagram Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-brand-charcoal text-brand-cream mb-6 shadow-md">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-brand-gold"></i>
+            <span>@asalfoto_id</span>
+            <span class="text-stone-500">|</span>
+            <span class="text-brand-gold">Yogyakarta, Indonesia</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-serif font-bold text-brand-charcoal mb-6 leading-tight">
+            Menangkap Momen <br>
+            <span class="font-sans italic font-light text-brand-gold">
+              dalam Kesederhanaan.
+            </span>
+          </h1>
+          <p class="text-md sm:text-lg text-stone-600 max-w-xl mx-auto mb-10 leading-relaxed font-serif">
+            Kumpulan potret langit senja, sudut kota Yogyakarta, dan kesederhanaan hidup sehari-hari. Tersedia gratis dengan opsi kustomisasi watermark.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button 
+              onclick="switchTab('gallery')" 
+              class="px-8 py-4 rounded-xl bg-brand-charcoal text-brand-cream font-bold hover:bg-stone-850 hover:shadow-lg transition-all flex items-center justify-center gap-2 group"
+            >
+              Buka Galeri Foto
+              <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform text-brand-gold"></i>
+            </button>
+            
+            <a 
+              href="https://saweria.co/asalfotoid"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-8 py-4 rounded-xl bg-white text-brand-charcoal font-bold transition-all border-2 border-brand-charcoal hover:bg-stone-50 flex items-center justify-center gap-2"
+            >
+              <i data-lucide="heart" class="w-4 h-4 fill-current text-rose-500"></i>
+              Dukung Kami di Saweria
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Showcase -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <span class="text-brand-gold text-xs font-mono tracking-widest uppercase">Karya Pilihan</span>
+            <h2 class="text-3xl font-serif font-bold text-brand-charcoal mt-1">Sorotan Senja & Yogyakarta</h2>
+          </div>
+          <button 
+            onclick="switchTab('gallery')" 
+            class="mt-4 md:mt-0 text-brand-gold font-bold hover:text-amber-800 transition-colors flex items-center gap-1"
+          >
+            Lihat Semua Koleksi &rarr;
+          </button>
+        </div>
+
+        <!-- Featured Grid Container -->
+        <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dinamis diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: GALLERY -->
+    <section id="section-gallery" class="tab-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Header & Search -->
+        <div class="mb-12 text-center md:text-left">
+          <h1 class="text-4xl font-serif font-bold text-brand-charcoal">Galeri Foto Utama</h1>
+          <p class="text-stone-500 mt-2">Dapatkan keindahan momen Yogyakarta & langit senja gratis tanpa royalti.</p>
+          
+          <!-- Search & Filter Controls -->
+          <div class="mt-8 flex flex-col lg:flex-row gap-4 items-center justify-between">
+            <!-- Search Input -->
+            <div class="relative w-full lg:max-w-md">
+              <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400"></i>
+              <input 
+                type="text" 
+                id="search-input"
+                oninput="handleSearch(this.value)"
+                placeholder="Cari tema, senja, awan, atau jalanan..."
+                class="w-full pl-12 pr-10 py-3 bg-white border border-[#EBE6DD] rounded-xl focus:outline-none focus:border-brand-gold transition-all text-sm text-brand-charcoal"
+              />
+              <button 
+                id="search-clear-btn"
+                onclick="clearSearch()"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-brand-charcoal hidden"
+              >
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="category-filters-container" class="flex gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
+              <!-- Dinamis diisi oleh JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dinamis diisi oleh JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="gallery-empty" class="text-center py-24 bg-white rounded-2xl border border-dashed border-[#EBE6DD] max-w-lg mx-auto hidden">
+          <i data-lucide="image" class="w-12 h-12 text-stone-400 mx-auto mb-4"></i>
+          <h3 class="text-xl font-serif font-bold text-brand-charcoal">Karya Belum Tersedia</h3>
+          <p class="text-stone-500 mt-2 text-sm">Tidak ada foto yang cocok dengan kriteria pencarian Anda.</p>
+          <button 
+            onclick="resetFilters()"
+            class="mt-6 px-4 py-2 bg-brand-charcoal hover:bg-stone-800 text-[#FAF7F2] rounded-lg text-xs font-bold uppercase tracking-wider"
+          >
+            Reset Filter
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: CONTACT US -->
+    <section id="section-contact" class="tab-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h1 class="text-4xl font-serif font-bold text-brand-charcoal">Mari Berkolaborasi</h1>
+          <p class="text-stone-500 mt-2 max-w-lg mx-auto">Kami berbasis di Yogyakarta, Indonesia. Terbuka untuk kolaborasi visual, kampanye sosial media, proyek dokumenter, dan sesi foto.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Form Kontak -->
+          <div class="lg:col-span-7 bg-white border border-[#EBE6DD] rounded-2xl p-8 shadow-sm">
+            <h2 class="text-xl font-serif font-bold text-brand-charcoal mb-6">Ajukan Kolaborasi Proyek</h2>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+              <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Nama Lengkap / Instansi</label>
+                <input 
+                  type="text" 
+                  required
+                  placeholder="Masukkan nama Anda atau brand Anda"
+                  class="w-full px-4 py-3 bg-brand-cream border border-[#EBE6DD] rounded-xl focus:outline-none focus:border-brand-gold text-sm text-brand-charcoal"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Alamat Email Aktif</label>
+                <input 
+                  type="email" 
+                  required
+                  placeholder="nama@email.com"
+                  class="w-full px-4 py-3 bg-brand-cream border border-[#EBE6DD] rounded-xl focus:outline-none focus:border-brand-gold text-sm text-brand-charcoal"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Detail Tawaran Kolaborasi</label>
+                <textarea 
+                  rows="4"
+                  required
+                  placeholder="Jelaskan proyek menarik yang ingin Anda kolaborasikan dengan asalfoto..."
+                  class="w-full px-4 py-3 bg-brand-cream border border-[#EBE6DD] rounded-xl focus:outline-none focus:border-brand-gold text-sm text-brand-charcoal"
+                ></textarea>
+              </div>
+              <button 
+                type="submit"
+                class="w-full py-4 rounded-xl bg-brand-charcoal hover:bg-stone-800 text-brand-cream font-bold tracking-widest uppercase text-xs transition-all shadow-md flex items-center justify-center gap-2"
+              >
+                <i data-lucide="send" class="w-4 h-4 text-brand-gold"></i>
+                Kirim Penawaran
+              </button>
+            </form>
+          </div>
+
+          <!-- Info Detail Kontak -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div class="bg-white border border-[#EBE6DD] rounded-2xl p-8 shadow-sm">
+              <h3 class="text-lg font-serif font-bold text-brand-charcoal mb-6">Saluran Komunikasi</h3>
+              
+              <div class="space-y-6">
+                <!-- Instagram -->
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-stone-400 uppercase font-bold">Direct Message (DM)</p>
+                    <a 
+                      href="https://instagram.com/asalfoto_id" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="text-brand-charcoal font-medium mt-1 hover:text-brand-gold transition-colors flex items-center gap-1 text-sm"
+                    >
+                      @asalfoto_id &rarr;
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-stone-400 uppercase font-bold">Alamat Email</p>
+                    <p class="text-brand-charcoal font-medium mt-1 text-sm">alfonsus.richard@gmail.com</p>
+                  </div>
+                </div>
+
+                <!-- Domisili -->
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-stone-400 uppercase font-bold">Domisili Kreatif</p>
+                    <p class="text-brand-charcoal font-medium mt-1 text-sm">Yogyakarta, Indonesia</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saweria Info Box -->
+            <div class="bg-brand-charcoal text-brand-cream rounded-2xl p-8 shadow-md">
+              <h4 class="text-white font-serif font-bold mb-2 flex items-center gap-2">
+                <i data-lucide="heart" class="w-5 h-5 text-brand-gold fill-current"></i> Dukung Kreator Lokal
+              </h4>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                Setiap dukungan finansial yang Anda kirimkan melalui Saweria kami gunakan sepenuhnya untuk mendanai operasional kamera, transportasi eksplorasi, dan hosting aset gratis ini. Terima kasih!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-charcoal text-stone-500 py-12 border-t border-stone-850">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center border border-brand-gold">
+          <i data-lucide="camera" class="w-4 h-4 text-brand-gold"></i>
+        </div>
+        <span class="text-md font-bold tracking-wider text-white">ASALFOTO</span>
+      </div>
+      
+      <!-- Sosial Media IG -->
+      <a 
+        href="https://instagram.com/asalfoto_id" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 text-stone-300 hover:text-brand-gold transition-colors font-mono text-sm"
+      >
+        <i data-lucide="instagram" class="w-4 h-4"></i>
+        @asalfoto_id
+      </a>
+
+      <p class="text-xs text-center md:text-left">
+        &copy; 2026 Asalfoto Gallery. Yogyakarta, Indonesia.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL: DETAIL FOTO & DOWNLOAD CONFIGURATION -->
+  <div id="detail-modal" class="fixed inset-0 z-50 overflow-y-auto bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-[#EBE6DD] rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl relative my-8 animate-scaleIn">
+      
+      <!-- Close Button -->
+      <button 
+        onclick="closeDetailModal()"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-charcoal hover:bg-black text-[#FAF7F2] flex items-center justify-center transition-all shadow-md"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Sisi Kiri: Preview Gambar -->
+        <div class="lg:col-span-7 bg-brand-charcoal flex items-center justify-center p-6 relative min-h-[300px] lg:min-h-[500px]">
+          <img 
+            id="modal-image-preview"
+            src="" 
+            alt="Preview" 
+            class="max-h-[70vh] object-contain rounded-lg shadow-2xl"
+          />
+          
+          <!-- Real-time Watermark Preview -->
+          <div id="modal-watermark-overlay" class="absolute bottom-10 right-10 bg-brand-charcoal/85 backdrop-blur-md border border-stone-800 px-3.5 py-2 rounded-lg text-xs font-bold text-white shadow-lg pointer-events-none">
+            © asalfoto - asalfoto_id
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Detail & Konfigurasi Unduhan -->
+        <div class="lg:col-span-5 p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#EBE6DD]">
+          <div>
+            <div class="flex items-center gap-2 text-brand-gold text-xs font-bold uppercase tracking-wider mb-2">
+              <span id="modal-photo-category" class="px-2 py-0.5 rounded bg-amber-100/50 border border-amber-200">Sky</span>
+            </div>
+            <h2 id="modal-photo-title" class="text-2xl font-serif font-bold text-brand-charcoal">Judul Foto</h2>
+            <p class="text-stone-500 text-xs mt-1">oleh <span class="text-stone-800 font-bold">@asalfoto_id</span></p>
+            
+            <p id="modal-photo-desc" class="text-stone-600 text-sm mt-4 leading-relaxed font-serif">
+              Deskripsi lengkap foto.
+            </p>
+
+            <!-- Kustomisasi Download -->
+            <div class="mt-8 pt-6 border-t border-[#EBE6DD] space-y-6">
+              <h3 class="text-xs font-bold text-brand-charcoal uppercase tracking-widest">Opsi Lisensi & Watermark</h3>
+              
+              <!-- Pilihan Watermark -->
+              <div>
+                <span class="block text-[11px] text-stone-500 font-bold uppercase mb-3">Sertakan Watermark Hak Cipta</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    id="wm-btn-on"
+                    onclick="setWatermarkState(true)"
+                    class="flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-brand-gold bg-amber-500/5 text-brand-charcoal font-bold"
+                  >
+                    <span>Dengan Watermark</span>
+                    <span class="wm-icon-check"><i data-lucide="check" class="w-4 h-4 text-brand-gold"></i></span>
+                  </button>
+                  <button
+                    type="button"
+                    id="wm-btn-off"
+                    onclick="setWatermarkState(false)"
+                    class="flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-[#EBE6DD] bg-brand-cream/40 text-stone-500 hover:border-stone-400"
+                  >
+                    <span>Tanpa Watermark</span>
+                    <span class="wm-icon-check hidden"><i data-lucide="check" class="w-4 h-4 text-brand-gold"></i></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pilihan Resolusi -->
+              <div>
+                <span class="block text-[11px] text-stone-500 font-bold uppercase mb-3">Resolusi Sebelum Unduh</span>
+                <div class="space-y-2">
+                  <!-- Medium -->
+                  <label 
+                    onclick="setResolutionState('medium')"
+                    id="res-card-medium"
+                    class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all border-[#EBE6DD] bg-[#FAF7F2]/20 text-stone-500 hover:border-stone-300"
+                  >
+                    <input type="radio" name="res" id="radio-medium" class="mt-1 accent-brand-gold h-4 w-4">
+                    <div>
+                      <span class="block text-xs font-semibold text-stone-700">Medium (1280px)</span>
+                      <span class="block text-[10px] text-stone-500 mt-0.5">Pas untuk upload cepat ke sosial media / instastory</span>
+                    </div>
+                  </label>
+
+                  <!-- High -->
+                  <label 
+                    onclick="setResolutionState('high')"
+                    id="res-card-high"
+                    class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all border-brand-gold bg-amber-500/5 text-brand-charcoal"
+                  >
+                    <input type="radio" name="res" id="radio-high" checked class="mt-1 accent-brand-gold h-4 w-4">
+                    <div>
+                      <span class="block text-xs font-bold text-brand-charcoal">High (1920px)</span>
+                      <span class="block text-[10px] text-stone-500 mt-0.5">Ideal untuk wallpaper desktop & tampilan digital tajam</span>
+                    </div>
+                  </label>
+
+                  <!-- Original -->
+                  <label 
+                    onclick="setResolutionState('original')"
+                    id="res-card-original"
+                    class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all border-[#EBE6DD] bg-[#FAF7F2]/20 text-stone-500 hover:border-stone-300"
+                  >
+                    <input type="radio" name="res" id="radio-original" class="mt-1 accent-brand-gold h-4 w-4">
+                    <div>
+                      <span class="block text-xs font-semibold text-stone-700">Original (Kualitas Maksimal)</span>
+                      <span class="block text-[10px] text-stone-500 mt-0.5">Format master tanpa kompresi tambahan</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="mt-8 pt-6 border-t border-[#EBE6DD]">
+            <button
+              id="download-btn"
+              onclick="triggerPhotoDownload()"
+              class="w-full py-4 rounded-xl bg-brand-charcoal hover:bg-black text-brand-cream font-bold transition-all shadow-md flex items-center justify-center gap-2 text-sm uppercase tracking-widest"
+            >
+              <i data-lucide="download" class="w-5 h-5 text-brand-gold"></i>
+              <span>Unduh Karya</span>
+            </button>
+            
+            <p class="text-[10px] text-stone-500 text-center mt-3 leading-relaxed font-mono">
+              Pemrosesan otomatis canvas-side lokal • Cepat & Aman
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP POST-DOWNLOAD -->
+  <div id="post-download-modal" class="fixed inset-0 z-50 overflow-y-auto bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-brand-cream border-2 border-brand-gold rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative p-8 text-center text-brand-charcoal">
+      
+      <!-- Close Button -->
+      <button 
+        onclick="closePostDownloadModal()"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center transition-all"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Check Success Icon -->
+      <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="check" class="w-8 h-8 text-brand-gold stroke-"></i>
+      </div>
+
+      <h3 class="text-2xl font-serif font-bold mb-2">Unduhan Berhasil Diproses!</h3>
+      <p id="post-download-meta" class="text-stone-600 text-sm mb-6 leading-relaxed">
+        Anda baru saja mengunduh file foto berkualitas tinggi.
+      </p>
+
+      <!-- Collab Box -->
+      <div class="bg-white border border-[#EBE6DD] rounded-2xl p-5 text-left mb-6 space-y-3">
+        <span class="inline-block text-[10px] font-bold bg-amber-500/10 text-brand-gold border border-amber-200/50 px-2 py-0.5 rounded uppercase tracking-wider">
+          💡 AJAKAN KOLABORASI (COLLAB)
+        </span>
+        <p class="text-xs text-stone-700 leading-relaxed font-serif">
+          Punya ide proyek visual kreatif, pemotretan komersial, atau butuh jasa dokumentasi profesional di Yogyakarta? Kami sangat terbuka untuk berkolaborasi dengan Anda!
+        </p>
+        <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs font-bold">
+          <span class="text-stone-500">Instagram: @asalfoto_id</span>
+          <a 
+            href="https://instagram.com/asalfoto_id" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="text-brand-gold hover:underline"
+          >
+            Kirim DM &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Saweria Box -->
+      <div class="bg-brand-charcoal text-brand-cream rounded-2xl p-5 mb-6 text-center">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Dukung Terus Asalfoto</h4>
+        <p class="text-[11px] text-stone-400 mb-4">
+          Bantu kami terus berkarya & membagikan foto estetis Yogyakarta secara gratis dengan berdonasi sukarela.
+        </p>
+        <a 
+          href="https://saweria.co/asalfotoid"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-black text-xs uppercase tracking-wider transition-all shadow-md"
+        >
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-current text-rose-600"></i>
+          Donasi via Saweria
+        </a>
+      </div>
+
+      <!-- Fallback Trigger -->
+      <div class="pt-2 border-t border-[#EBE6DD] flex flex-col items-center gap-1.5">
+        <p class="text-[10px] text-stone-400">Gagal mengunduh file asli atau tidak berjalan otomatis?</p>
+        <button
+          onclick="retryDownload()"
+          class="text-xs font-bold text-brand-gold hover:text-amber-800 transition-colors flex items-center gap-1 hover:underline justify-center"
+        >
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+          Klik di sini untuk mengulangi unduhan
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    // State Manager
+    const state = {
+      activeTab: 'home',
+      searchTerm: '',
+      selectedCategory: 'All',
+      selectedPhoto: null,
+      includeWatermark: true,
+      resolution: 'high',
+      isDownloading: false,
+      downloadedPhoto: null
+    };
+
+    // Photos Data
+    const photos = [
+      {
+        id: 1,
+        title: "Senja Di Jembatan Sudirman",
+        category: "Sky",
+        photographer: "asalfoto_id",
+        url: "https://i.postimg.cc/X7B5Zv93/1000346873.jpg",
+        description: "Keindahan langit sore Yogyakarta."
+      },
+      {
+        id: 2,
+        title: "Sunrise In Bandung",
+        category: "Sky",
+        photographer: "asalfoto_id",
+        url: "https://i.postimg.cc/tRY29WCJ/1000337923.jpg",
+        description: "Keindahan langit sunrise jam 6 pagi."
+      },
+      {
+        id: 3,
+        title: "Jogja Speed",
+        category: "Street",
+        photographer: "asalfoto_id",
+        url: "https://i.postimg.cc/Njw48n8Q/1000351660.jpg",
+        description: "-"
+      },
+      {
+        id: 4,
+        title: "Indomaret",
+        category: "Sky",
+        photographer: "asalfoto_id",
+        url: "https://i.postimg.cc/13ZH0d0F/1000351667.jpg",
+        description: "Perpaduan Logo indomaret dan Langit yang cakep."
+      },
+      {id: 5,
+        title: "Moon In Yogyakarta",
+        category: "Sky",
+        photographer: "asalfoto_id",
+        url: "https://i.postimg.cc/9fzFK4sK/Moon.png",
+        description: "Perpaduan Logo indomaret dan Langit yang cakep."
+      },
+    ];
+
+    const categories = ['All', 'Sky', 'Street', 'Landscape', 'Retro'];
+
+    // On Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderFeaturedGrid();
+      renderGalleryGrid();
+      lucide.createIcons();
+    });
+
+    // Tab Switcher
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      
+      // Update Sections
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(`section-${tabId}`).classList.add('active');
+
+      // Update Desktop Nav
+      const navIds = ['home', 'gallery', 'contact'];
+      navIds.forEach(id => {
+        const btn = document.getElementById(`nav-${id}`);
+        if (id === tabId) {
+          btn.className = "text-sm font-bold tracking-wider uppercase transition-all duration-200 text-brand-gold border-b-2 border-brand-gold pb-1";
+        } else {
+          btn.className = "text-sm font-bold tracking-wider uppercase transition-all duration-200 text-stone-300 hover:text-white pb-1";
+        }
+      });
+
+      // Update Mobile Nav Bar
+      navIds.forEach(id => {
+        const btn = document.getElementById(`mobile-nav-${id}`);
+        if (id === tabId) {
+          btn.className = "flex flex-col items-center gap-1 text-xs font-bold tracking-wider text-brand-gold";
+        } else {
+          btn.className = "flex flex-col items-center gap-1 text-xs font-bold tracking-wider text-stone-400";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Featured Showcase in Home
+    function renderFeaturedGrid() {
+      const container = document.getElementById('featured-grid');
+      container.innerHTML = '';
+      
+      photos.slice(0, 3).forEach(photo => {
+        const card = createPhotoCard(photo);
+        container.appendChild(card);
+      });
+    }
+
+    // Render Gallery Grid with Filter/Search
+    function renderGalleryGrid() {
+      const container = document.getElementById('gallery-grid');
+      const emptyState = document.getElementById('gallery-empty');
+      container.innerHTML = '';
+
+      const filtered = photos.filter(photo => {
+        const matchesSearch = photo.title.toLowerCase().includes(state.searchTerm.toLowerCase()) || 
+                              photo.photographer.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+                              photo.description.toLowerCase().includes(state.searchTerm.toLowerCase());
+        const matchesCategory = state.selectedCategory === 'All' || photo.category === state.selectedCategory;
+        return matchesSearch && matchesCategory;
+      });
+
+      if (filtered.length > 0) {
+        emptyState.classList.add('hidden');
+        filtered.forEach(photo => {
+          const card = createPhotoCard(photo);
+          container.appendChild(card);
+        });
+      } else {
+        emptyState.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    // Create Card Component (DOM)
+    function createPhotoCard(photo) {
+      const card = document.createElement('div');
+      card.className = "group bg-white rounded-2xl overflow-hidden border border-[#EBE6DD] hover:border-brand-gold/40 hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer";
+      card.onclick = () => openDetailModal(photo);
+
+      card.innerHTML = `
+        <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+          <img 
+            src="${photo.url}" 
+            alt="${photo.title}" 
+            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+          <div class="absolute top-3 left-3 bg-brand-charcoal px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-brand-gold">
+            ${photo.category}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span class="text-stone-950 font-bold flex items-center gap-1.5 text-xs bg-brand-cream hover:bg-brand-gold hover:text-brand-cream px-3.5 py-2.5 rounded-lg ml-auto shadow-lg transition-all">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Opsi Unduh
+            </span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-lg font-serif font-bold text-brand-charcoal group-hover:text-brand-gold transition-colors">
+            ${photo.title}
+          </h3>
+          <p class="text-stone-500 text-xs mt-1">oleh <span class="text-stone-700 font-semibold">${photo.photographer}</span></p>
+        </div>
+      `;
+      return card;
+    }
+
+    // Render Category Filter Buttons
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters-container');
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.onclick = () => selectCategory(cat);
+        btn.id = `cat-btn-${cat}`;
+        
+        updateCategoryButtonStyle(btn, cat);
+        btn.innerText = cat;
+        container.appendChild(btn);
+      });
+    }
+
+    function updateCategoryButtonStyle(btn, cat) {
+      if (state.selectedCategory === cat) {
+        btn.className = "px-4 py-2 rounded-lg text-xs font-bold tracking-widest uppercase transition-all whitespace-nowrap bg-brand-charcoal text-brand-cream shadow-md";
+      } else {
+        btn.className = "px-4 py-2 rounded-lg text-xs font-bold tracking-widest uppercase transition-all whitespace-nowrap bg-white text-stone-500 hover:bg-brand-cream hover:text-brand-charcoal border border-[#EBE6DD]";
+      }
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      categories.forEach(c => {
+        const btn = document.getElementById(`cat-btn-${c}`);
+        if (btn) updateCategoryButtonStyle(btn, c);
+      });
+      renderGalleryGrid();
+    }
+
+    // Search Operations
+    function handleSearch(val) {
+      state.searchTerm = val;
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (val) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderGalleryGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      clearSearch();
+      selectCategory('All');
+    }
+
+    // Detail Modal Actions
+    function openDetailModal(photo) {
+      state.selectedPhoto = photo;
+      
+      // Populate fields
+      document.getElementById('modal-image-preview').src = photo.url;
+      document.getElementById('modal-photo-category').innerText = photo.category;
+      document.getElementById('modal-photo-title').innerText = photo.title;
+      document.getElementById('modal-photo-desc').innerText = photo.description;
+      
+      // Reset Default Options
+      setWatermarkState(true);
+      setResolutionState('high');
+
+      // Show Modal
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      state.selectedPhoto = null;
+    }
+
+    // Configuration Adjustments
+    function setWatermarkState(on) {
+      state.includeWatermark = on;
+      const onBtn = document.getElementById('wm-btn-on');
+      const offBtn = document.getElementById('wm-btn-off');
+      const overlay = document.getElementById('modal-watermark-overlay');
+
+      const onIcon = onBtn.querySelector('.wm-icon-check');
+      const offIcon = offBtn.querySelector('.wm-icon-check');
+
+      if (on) {
+        onBtn.className = "flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-brand-gold bg-amber-500/5 text-brand-charcoal font-bold";
+        if (onIcon) onIcon.classList.remove('hidden');
+        
+        offBtn.className = "flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-[#EBE6DD] bg-brand-cream/40 text-stone-500 hover:border-stone-400";
+        if (offIcon) offIcon.classList.add('hidden');
+        
+        overlay.classList.remove('hidden');
+        if (state.selectedPhoto) {
+          overlay.innerText = `© asalfoto - ${state.selectedPhoto.photographer}`;
+        }
+      } else {
+        onBtn.className = "flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-[#EBE6DD] bg-brand-cream/40 text-stone-500 hover:border-stone-400";
+        if (onIcon) onIcon.classList.add('hidden');
+        
+        offBtn.className = "flex items-center justify-between p-3 rounded-xl border text-xs transition-all border-brand-gold bg-amber-500/5 text-brand-charcoal font-bold";
+        if (offIcon) offIcon.classList.remove('hidden');
+        
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function setResolutionState(res) {
+      state.resolution = res;
+      const resolutions = ['medium', 'high', 'original'];
+      
+      resolutions.forEach(r => {
+        const card = document.getElementById(`res-card-${r}`);
+        const radio = document.getElementById(`radio-${r}`);
+        const titleSpan = card.querySelector('span:first-of-type');
+        
+        if (r === res) {
+          card.className = "flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all border-brand-gold bg-amber-500/5 text-brand-charcoal";
+          radio.checked = true;
+          titleSpan.className = "block text-xs font-bold text-brand-charcoal";
+        } else {
+          card.className = "flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all border-[#EBE6DD] bg-[#FAF7F2]/20 text-stone-500 hover:border-stone-300";
+          radio.checked = false;
+          titleSpan.className = "block text-xs font-semibold text-stone-700";
+        }
+      });
+    }
+
+    // Watermarked download processing
+    async function triggerPhotoDownload() {
+      if (!state.selectedPhoto || state.isDownloading) return;
+      
+      const photo = state.selectedPhoto;
+      state.isDownloading = true;
+      
+      const downloadBtn = document.getElementById('download-btn');
+      downloadBtn.disabled = true;
+      downloadBtn.innerHTML = `
+        <div class="w-5 h-5 border-2 border-[#FAF7F2] border-t-transparent rounded-full animate-spin"></div>
+        <span>Memproses File Foto...</span>
+      `;
+
+      try {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.src = photo.url;
+
+        await new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = () => reject(new Error("Gagal mengunduh gambar utama."));
+        });
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let targetWidth = image.naturalWidth;
+        let targetHeight = image.naturalHeight;
+
+        if (state.resolution === 'medium') {
+          targetWidth = 1280;
+          targetHeight = (image.naturalHeight / image.naturalWidth) * 1280;
+        } else if (state.resolution === 'high') {
+          targetWidth = 1920;
+          targetHeight = (image.naturalHeight / image.naturalWidth) * 1920;
+        }
+
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        ctx.drawImage(image, 0, 0, targetWidth, targetHeight);
+
+        if (state.includeWatermark) {
+          const fontSize = Math.max(16, Math.floor(targetWidth * 0.025));
+          ctx.font = `bold ${fontSize}px sans-serif`;
+          
+          const text = "© asalfoto - " + photo.photographer;
+          const textWidth = ctx.measureText(text).width;
+          const padding = fontSize * 0.6;
+          
+          const x = targetWidth - textWidth - padding - 20;
+          const y = targetHeight - padding - 20;
+
+          ctx.fillStyle = "rgba(28, 26, 25, 0.65)";
+          ctx.beginPath();
+          ctx.roundRect(x - padding, y - fontSize, textWidth + (padding * 2), fontSize + padding, 8);
+          ctx.fill();
+
+          ctx.fillStyle = "#FAF7F2";
+          ctx.fillText(text, x, y);
+        }
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        const link = document.createElement('a');
+        link.download = `${photo.title.replace(/\s+/g, '-').toLowerCase()}-${state.resolution}${state.includeWatermark ? '-watermarked' : ''}.jpg`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Success State
+        closeDetailModal();
+        state.downloadedPhoto = photo;
+        
+        // Show Success/Collab Modal
+        document.getElementById('post-download-meta').innerHTML = `
+          Anda baru saja mengunduh <strong>"${photo.title}"</strong> dalam resolusi <strong>${state.resolution.toUpperCase()}</strong>.
+        `;
+        document.getElementById('post-download-modal').classList.remove('hidden');
+        lucide.createIcons();
+
+      } catch (e) {
+        console.error(e);
+        alert("Maaf, terjadi kesalahan pemrosesan gambar eksternal.");
+      } finally {
+        state.isDownloading = false;
+        downloadBtn.disabled = false;
+        downloadBtn.innerHTML = `
+          <i data-lucide="download" class="w-5 h-5 text-brand-gold"></i>
+          <span>Unduh Karya</span>
+        `;
+        lucide.createIcons();
+      }
+    }
+
+    // Post-Download Action Links
+    function closePostDownloadModal() {
+      document.getElementById('post-download-modal').classList.add('hidden');
+      state.downloadedPhoto = null;
+    }
+
+    function retryDownload() {
+      if (state.downloadedPhoto) {
+        // Temp save and reopen detail modal
+        const photo = state.downloadedPhoto;
+        closePostDownloadModal();
+        openDetailModal(photo);
+      }
+    }
+
+    // Contact Submit Fallback
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      alert("Pesan kolaborasi berhasil terkirim! Tim asalfoto akan menghubungi Anda kembali secepatnya.");
+      document.getElementById('contact-form').reset();
+    }
+  </script>
+</body>
+</html>
